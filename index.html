@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Card Maker</title>
+    <style>
+        /* CSS Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .editor-section {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .preview-section {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #6e8efb;
+            outline: none;
+        }
+
+        .photo-upload {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .photo-preview {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background-color: #eee;
+            margin-bottom: 15px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid #ddd;
+        }
+
+        .logo-preview {
+            width: 150px;
+            height: 80px;
+            background-color: #eee;
+            margin-bottom: 15px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #ddd;
+        }
+
+        .photo-preview img,
+        .logo-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .upload-btn {
+            background-color: #6e8efb;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .upload-btn:hover {
+            background-color: #5a7df5;
+        }
+
+        .style-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .style-option {
+            height: 60px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .style-option:hover {
+            transform: scale(1.05);
+            border-color: #6e8efb;
+        }
+
+        .style-option.selected {
+            border-color: #6e8efb;
+            box-shadow: 0 0 0 2px rgba(110, 142, 251, 0.5);
+        }
+
+        .border-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .border-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            background-color: white;
+            border: 1px solid #ddd;
+        }
+
+        .border-option.selected {
+            border-color: #6e8efb;
+            box-shadow: 0 0 0 2px rgba(110, 142, 251, 0.5);
+        }
+
+        .card-preview {
+            width: 350px;
+            height: 220px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 30px;
+            transition: all 0.3s;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .card-logo {
+            height: 40px;
+            max-width: 80px;
+            object-fit: contain;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .card-body {
+            display: flex;
+            gap: 20px;
+        }
+
+        .card-photo {
+            width: 90px;
+            height: 90px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid #eee;
+        }
+
+        .card-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card-details {
+            flex: 1;
+        }
+
+        .card-name {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .card-id {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .card-info {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 3px;
+        }
+
+        .card-footer {
+            position: absolute;
+            bottom: 15px;
+            left: 20px;
+            right: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: #777;
+        }
+
+        .card-signature {
+            width: 80px;
+            height: 30px;
+            border-top: 1px solid #ccc;
+            text-align: center;
+            font-style: italic;
+        }
+
+        .card-barcode {
+            font-family: 'Libre Barcode 128', cursive;
+            font-size: 24px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background-color: #6e8efb;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #5a7df5;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: #f1f1f1;
+            color: #555;
+        }
+
+        .btn-secondary:hover {
+            background-color: #e1e1e1;
+            transform: translateY(-2px);
+        }
+
+        /* Card Styles */
+        .style-1 {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        .style-2 {
+            background: linear-gradient(to right, #ffecd2 0%, #fcb69f 100%);
+        }
+        .style-3 {
+            background: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%);
+        }
+        .style-4 {
+            background: linear-gradient(to right, #fbc2eb 0%, #a6c1ee 100%);
+        }
+        .style-5 {
+            background: linear-gradient(to right, #84fab0 0%, #8fd3f4 100%);
+        }
+        .style-6 {
+            background: linear-gradient(to right, #a6c0fe 0%, #f68084 100%);
+        }
+        .style-7 {
+            background: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+        }
+        .style-8 {
+            background: linear-gradient(to right, #43e97b 0%, #38f9d7 100%);
+        }
+        .style-9 {
+            background: linear-gradient(to right, #fa709a 0%, #fee140 100%);
+        }
+        .style-10 {
+            background: linear-gradient(to right, #30cfd0 0%, #330867 100%);
+            color: white;
+        }
+        .style-10 .card-title,
+        .style-10 .card-name,
+        .style-10 .card-id,
+        .style-10 .card-info,
+        .style-10 .card-footer {
+            color: white !important;
+        }
+
+        /* Border decorations */
+        .border-decor-1::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, #6e8efb, #a777e3);
+        }
+        .border-decor-2 {
+            border-top: 8px solid #6e8efb;
+        }
+        .border-decor-3::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 100%;
+            background: linear-gradient(to bottom, #6e8efb, #a777e3);
+        }
+        .border-decor-4 {
+            border: 2px dashed #6e8efb;
+        }
+        .border-decor-5 {
+            border: 2px dotted #6e8efb;
+        }
+        .border-decor-6::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, #6e8efb, #a777e3);
+        }
+        .border-decor-7 {
+            border-left: 8px solid #6e8efb;
+        }
+        .border-decor-8 {
+            border: 2px double #6e8efb;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            .card-preview {
+                width: 100%;
+                max-width: 350px;
+            }
+        }
+
+        /* Additional styles for advanced features */
+        .advanced-options {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .toggle-advanced {
+            background: none;
+            border: none;
+            color: #6e8efb;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+
+        .toggle-advanced i {
+            transition: transform 0.3s;
+        }
+
+        .advanced-content {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .advanced-content.show {
+            display: block;
+        }
+
+        .toggle-advanced .rotate {
+            transform: rotate(180deg);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .color-picker {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .color-option {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .color-option.selected {
+            border-color: #333;
+            transform: scale(1.1);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .checkbox-group input {
+            width: auto;
+            margin-right: 10px;
+        }
+
+        .slider-container {
+            margin-bottom: 15px;
+        }
+
+        .slider-container label {
+            margin-bottom: 5px;
+        }
+
+        .slider {
+            width: 100%;
+            height: 8px;
+            -webkit-appearance: none;
+            background: #ddd;
+            border-radius: 4px;
+            outline: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            background: #6e8efb;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        /* Modal for download options */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            animation: modalFadeIn 0.3s;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #777;
+        }
+
+        .download-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .download-option {
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .download-option:hover {
+            border-color: #6e8efb;
+            background-color: #f8faff;
+        }
+
+        .download-option i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #6e8efb;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 20px;
+        }
+    </style>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Font for barcode -->
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Barcode+128&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Student Card Maker</h1>
+            <p class="subtitle">Create professional student ID cards in minutes</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-content">
+            <section class="editor-section">
+                <h2>Card Details</h2>
+                
+                <div class="form-group photo-upload">
+                    <div class="photo-preview" id="photoPreview">
+                        <i class="fas fa-user" style="font-size: 50px; color: #999;"></i>
+                    </div>
+                    <input type="file" id="photoUpload" accept="image/*" style="display: none;">
+                    <button class="upload-btn" onclick="document.getElementById('photoUpload').click()">Upload Student Photo</button>
+                </div>
+
+                <div class="form-group photo-upload">
+                    <div class="logo-preview" id="logoPreview">
+                        <i class="fas fa-university" style="font-size: 40px; color: #999;"></i>
+                    </div>
+                    <input type="file" id="logoUpload" accept="image/*" style="display: none;">
+                    <button class="upload-btn" onclick="document.getElementById('logoUpload').click()">Upload Institution Logo</button>
+                </div>
+
+                <div class="form-group">
+                    <label for="studentName">Full Name</label>
+                    <input type="text" id="studentName" placeholder="John Doe">
+                </div>
+
+                <div class="form-group">
+                    <label for="studentId">Student ID</label>
+                    <input type="text" id="studentId" placeholder="ST20230001">
+                </div>
+
+                <div class="form-group">
+                    <label for="institution">Institution</label>
+                    <input type="text" id="institution" placeholder="University of Technology">
+                </div>
+
+                <div class="form-group">
+                    <label for="department">Department</label>
+                    <input type="text" id="department" placeholder="Computer Science">
+                </div>
+
+                <div class="form-group">
+                    <label for="academicYear">Academic Year</label>
+                    <input type="text" id="academicYear" placeholder="2023-2024">
+                </div>
+
+                <div class="form-group">
+                    <label for="cardTitle">Card Title</label>
+                    <input type="text" id="cardTitle" placeholder="Student ID Card">
+                </div>
+
+                <h3>Card Style</h3>
+                <div class="style-options" id="styleOptions">
+                    <!-- Style options will be added by JavaScript -->
+                </div>
+
+                <h3>Border Style</h3>
+                <div class="border-options" id="borderOptions">
+                    <div class="border-option selected" data-border="none">None</div>
+                    <div class="border-option" data-border="decor-1">Top</div>
+                    <div class="border-option" data-border="decor-2">Line</div>
+                    <div class="border-option" data-border="decor-3">Side</div>
+                    <div class="border-option" data-border="decor-4">Dashed</div>
+                    <div class="border-option" data-border="decor-5">Dotted</div>
+                    <div class="border-option" data-border="decor-6">Bottom</div>
+                    <div class="border-option" data-border="decor-7">Left</div>
+                    <div class="border-option" data-border="decor-8">Double</div>
+                </div>
+
+                <button class="toggle-advanced" id="toggleAdvanced">
+                    <span>Advanced Options</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+
+                <div class="advanced-content" id="advancedContent">
+                    <div class="form-group">
+                        <label>Text Color</label>
+                        <div class="color-picker" id="textColorPicker">
+                            <div class="color-option selected" style="background-color: #333333;" data-color="#333333"></div>
+                            <div class="color-option" style="background-color: #000000;" data-color="#000000"></div>
+                            <div class="color-option" style="background-color: #ffffff; border: 1px solid #ddd;" data-color="#ffffff"></div>
+                            <div class="color-option" style="background-color: #6e8efb;" data-color="#6e8efb"></div>
+                            <div class="color-option" style="background-color: #a777e3;" data-color="#a777e3"></div>
+                            <div class="color-option" style="background-color: #4CAF50;" data-color="#4CAF50"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Accent Color</label>
+                        <div class="color-picker" id="accentColorPicker">
+                            <div class="color-option selected" style="background-color: #6e8efb;" data-color="#6e8efb"></div>
+                            <div class="color-option" style="background-color: #a777e3;" data-color="#a777e3"></div>
+                            <div class="color-option" style="background-color: #4CAF50;" data-color="#4CAF50"></div>
+                            <div class="color-option" style="background-color: #FF5722;" data-color="#FF5722"></div>
+                            <div class="color-option" style="background-color: #607D8B;" data-color="#607D8B"></div>
+                            <div class="color-option" style="background-color: #9C27B0;" data-color="#9C27B0"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group slider-container">
+                        <label for="cardOpacity">Card Opacity: <span id="opacityValue">100</span>%</label>
+                        <input type="range" min="50" max="100" value="100" class="slider" id="cardOpacity">
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="showBarcode" checked>
+                        <label for="showBarcode">Show Barcode</label>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="showSignature" checked>
+                        <label for="showSignature">Show Signature Line</label>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="showLogo" checked>
+                        <label for="showLogo">Show Institution Logo</label>
+                    </div>
+                </div>
+            </section>
+
+            <section class="preview-section">
+                <h2>Card Preview</h2>
+                <div class="card-preview style-1" id="cardPreview">
+                    <div class="card-header">
+                        <div class="card-title" id="previewCardTitle">Student ID Card</div>
+                        <img src="" class="card-logo" id="previewLogo" style="display: none;">
+                        <i class="fas fa-university" id="defaultLogoIcon" style="font-size: 30px; color: #999;"></i>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-photo">
+                            <img src="" alt="Student Photo" id="previewPhoto" style="display: none;">
+                            <i class="fas fa-user" id="defaultPhotoIcon" style="font-size: 40px; color: #999; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;"></i>
+                        </div>
+                        <div class="card-details">
+                            <div class="card-name" id="previewName">John Doe</div>
+                            <div class="card-id" id="previewId">ID: ST20230001</div>
+                            <div class="card-info" id="previewInstitution">University of Technology</div>
+                            <div class="card-info" id="previewDepartment">Computer Science</div>
+                            <div class="card-info" id="previewYear">2023-2024</div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="card-signature" id="previewSignature">Authorized Signature</div>
+                        <div class="card-barcode" id="previewBarcode">*ST20230001*</div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" id="resetBtn">Reset</button>
+                    <button class="btn btn-primary" id="downloadBtn">Download Card</button>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Download Modal -->
+    <div class="modal" id="downloadModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Download Options</div>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="download-options">
+                <div class="download-option" data-format="png">
+                    <i class="fas fa-file-image"></i>
+                    <div>PNG Image</div>
+                </div>
+                <div class="download-option" data-format="jpg">
+                    <i class="fas fa-file-image"></i>
+                    <div>JPG Image</div>
+                </div>
+                <div class="download-option" data-format="pdf">
+                    <i class="fas fa-file-pdf"></i>
+                    <div>PDF Document</div>
+                </div>
+                <div class="download-option" data-format="svg">
+                    <i class="fas fa-file-code"></i>
+                    <div>SVG Vector</div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelDownload">Cancel</button>
+                <button class="btn btn-primary" id="confirmDownload">Download</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // DOM Elements
+            const photoUpload = document.getElementById('photoUpload');
+            const photoPreview = document.getElementById('photoPreview');
+            const logoUpload = document.getElementById('logoUpload');
+            const logoPreview = document.getElementById('logoPreview');
+            const previewPhoto = document.getElementById('previewPhoto');
+            const previewLogo = document.getElementById('previewLogo');
+            const defaultPhotoIcon = document.getElementById('defaultPhotoIcon');
+            const defaultLogoIcon = document.getElementById('defaultLogoIcon');
+            const studentName = document.getElementById('studentName');
+            const studentId = document.getElementById('studentId');
+            const institution = document.getElementById('institution');
+            const department = document.getElementById('department');
+            const academicYear = document.getElementById('academicYear');
+            const cardTitle = document.getElementById('cardTitle');
+            const styleOptions = document.getElementById('styleOptions');
+            const borderOptions = document.getElementById('borderOptions');
+            const cardPreview = document.getElementById('cardPreview');
+            const toggleAdvanced = document.getElementById('toggleAdvanced');
+            const advancedContent = document.getElementById('advancedContent');
+            const textColorPicker = document.getElementById('textColorPicker');
+            const accentColorPicker = document.getElementById('accentColorPicker');
+            const cardOpacity = document.getElementById('cardOpacity');
+            const opacityValue = document.getElementById('opacityValue');
+            const showBarcode = document.getElementById('showBarcode');
+            const showSignature = document.getElementById('showSignature');
+            const showLogo = document.getElementById('showLogo');
+            const resetBtn = document.getElementById('resetBtn');
+            const downloadBtn = document.getElementById('downloadBtn');
+            const downloadModal = document.getElementById('downloadModal');
+            const closeModal = document.getElementById('closeModal');
+            const cancelDownload = document.getElementById('cancelDownload');
+            const confirmDownload = document.getElementById('confirmDownload');
+            const downloadOptions = document.querySelectorAll('.download-option');
+
+            // Preview elements
+            const previewName = document.getElementById('previewName');
+            const previewId = document.getElementById('previewId');
+            const previewInstitution = document.getElementById('previewInstitution');
+            const previewDepartment = document.getElementById('previewDepartment');
+            const previewYear = document.getElementById('previewYear');
+            const previewCardTitle = document.getElementById('previewCardTitle');
+            const previewBarcode = document.getElementById('previewBarcode');
+            const previewSignature = document.getElementById('previewSignature');
+
+            // Variables
+            let selectedFormat = 'png';
+            let selectedTextColor = '#333333';
+            let selectedAccentColor = '#6e8efb';
+
+            // Initialize style options
+            function initStyleOptions() {
+                const styles = [
+                    { id: 'style-1', name: 'Classic' },
+                    { id: 'style-2', name: 'Sunset' },
+                    { id: 'style-3', name: 'Ocean' },
+                    { id: 'style-4', name: 'Pastel' },
+                    { id: 'style-5', name: 'Mint' },
+                    { id: 'style-6', name: 'Berry' },
+                    { id: 'style-7', name: 'Sky' },
+                    { id: 'style-8', name: 'Emerald' },
+                    { id: 'style-9', name: 'Sunrise' },
+                    { id: 'style-10', name: 'Royal' }
+                ];
+
+                styles.forEach(style => {
+                    const styleOption = document.createElement('div');
+                    styleOption.className = `style-option ${style.id}`;
+                    styleOption.dataset.style = style.id;
+                    styleOption.title = style.name;
+                    
+                    if (style.id === 'style-1') {
+                        styleOption.classList.add('selected');
+                    }
+                    
+                    styleOptions.appendChild(styleOption);
+                });
+            }
+
+            // Initialize the app
+            function init() {
+                initStyleOptions();
+                setupEventListeners();
+            }
+
+            // Set up event listeners
+            function setupEventListeners() {
+                // Student photo upload
+                photoUpload.addEventListener('change', function(e) {
+                    if (e.target.files.length > 0) {
+                        const file = e.target.files[0];
+                        const reader = new FileReader();
+                        
+                        reader.onload = function(event) {
+                            // Update photo preview
+                            photoPreview.innerHTML = '';
+                            const img = document.createElement('img');
+                            img.src = event.target.result;
+                            photoPreview.appendChild(img);
+                            
+                            // Update card preview photo
+                            previewPhoto.src = event.target.result;
+                            previewPhoto.style.display = 'block';
+                            defaultPhotoIcon.style.display = 'none';
+                        };
+                        
+                        reader.readAsDataURL(file);
+                    }
+                });
+
+                // Institution logo upload
+                logoUpload.addEventListener('change', function(e) {
+                    if (e.target.files.length > 0) {
+                        const file = e.target.files[0];
+                        const reader = new FileReader();
+                        
+                        reader.onload = function(event) {
+                            // Update logo preview
+                            logoPreview.innerHTML = '';
+                            const img = document.createElement('img');
+                            img.src = event.target.result;
+                            logoPreview.appendChild(img);
+                            
+                            // Update card preview logo
+                            previewLogo.src = event.target.result;
+                            previewLogo.style.display = 'block';
+                            defaultLogoIcon.style.display = 'none';
+                        };
+                        
+                        reader.readAsDataURL(file);
+                    }
+                });
+
+                // Form inputs
+                studentName.addEventListener('input', updatePreview);
+                studentId.addEventListener('input', updatePreview);
+                institution.addEventListener('input', updatePreview);
+                department.addEventListener('input', updatePreview);
+                academicYear.addEventListener('input', updatePreview);
+                cardTitle.addEventListener('input', updatePreview);
+
+                // Style options
+                styleOptions.addEventListener('click', function(e) {
+                    const styleOption = e.target.closest('.style-option');
+                    if (styleOption) {
+                        document.querySelectorAll('.style-option').forEach(option => {
+                            option.classList.remove('selected');
+                        });
+                        styleOption.classList.add('selected');
+                        
+                        // Update card preview style
+                        const styleClass = styleOption.dataset.style;
+                        cardPreview.className = 'card-preview ' + styleClass;
+                        
+                        // Remove all border classes first
+                        const borderClasses = Array.from(cardPreview.classList).filter(className => className.startsWith('border-decor-'));
+                        borderClasses.forEach(className => cardPreview.classList.remove(className));
+                        
+                        // Add the selected border class if any
+                        const selectedBorder = document.querySelector('.border-option.selected');
+                        if (selectedBorder && selectedBorder.dataset.border !== 'none') {
+                            cardPreview.classList.add('border-' + selectedBorder.dataset.border);
+                        }
+                    }
+                });
+
+                // Border options
+                borderOptions.addEventListener('click', function(e) {
+                    const borderOption = e.target.closest('.border-option');
+                    if (borderOption) {
+                        document.querySelectorAll('.border-option').forEach(option => {
+                            option.classList.remove('selected');
+                        });
+                        borderOption.classList.add('selected');
+                        
+                        // Remove all border classes first
+                        const borderClasses = Array.from(cardPreview.classList).filter(className => className.startsWith('border-decor-'));
+                        borderClasses.forEach(className => cardPreview.classList.remove(className));
+                        
+                        // Add the selected border class if not 'none'
+                        if (borderOption.dataset.border !== 'none') {
+                            cardPreview.classList.add('border-' + borderOption.dataset.border);
+                        }
+                    }
+                });
+
+                // Toggle advanced options
+                toggleAdvanced.addEventListener('click', function() {
+                    const icon = this.querySelector('i');
+                    icon.classList.toggle('rotate');
+                    advancedContent.classList.toggle('show');
+                });
+
+                // Text color picker
+                textColorPicker.addEventListener('click', function(e) {
+                    const colorOption = e.target.closest('.color-option');
+                    if (colorOption) {
+                        document.querySelectorAll('#textColorPicker .color-option').forEach(option => {
+                            option.classList.remove('selected');
+                        });
+                        colorOption.classList.add('selected');
+                        selectedTextColor = colorOption.dataset.color;
+                        updateTextColors();
+                    }
+                });
+
+                // Accent color picker
+                accentColorPicker.addEventListener('click', function(e) {
+                    const colorOption = e.target.closest('.color-option');
+                    if (colorOption) {
+                        document.querySelectorAll('#accentColorPicker .color-option').forEach(option => {
+                            option.classList.remove('selected');
+                        });
+                        colorOption.classList.add('selected');
+                        selectedAccentColor = colorOption.dataset.color;
+                        updateAccentColors();
+                    }
+                });
+
+                // Card opacity slider
+                cardOpacity.addEventListener('input', function() {
+                    opacityValue.textContent = this.value;
+                    cardPreview.style.opacity = this.value / 100;
+                });
+
+                // Show/hide elements
+                showBarcode.addEventListener('change', function() {
+                    previewBarcode.style.display = this.checked ? 'block' : 'none';
+                });
+
+                showSignature.addEventListener('change', function() {
+                    previewSignature.style.display = this.checked ? 'block' : 'none';
+                });
+
+                showLogo.addEventListener('change', function() {
+                    if (previewLogo.src) {
+                        previewLogo.style.display = this.checked ? 'block' : 'none';
+                        defaultLogoIcon.style.display = this.checked ? 'none' : 'block';
+                    }
+                });
+
+                // Reset button
+                resetBtn.addEventListener('click', resetForm);
+
+                // Download button
+                downloadBtn.addEventListener('click', function() {
+                    downloadModal.style.display = 'flex';
+                });
+
+                // Download modal
+                closeModal.addEventListener('click', closeDownloadModal);
+                cancelDownload.addEventListener('click', closeDownloadModal);
+                document.addEventListener('click', function(e) {
+                    if (e.target === downloadModal) {
+                        closeDownloadModal();
+                    }
+                });
+
+                // Download options
+                downloadOptions.forEach(option => {
+                    option.addEventListener('click', function() {
+                        downloadOptions.forEach(opt => opt.style.borderColor = '#ddd');
+                        this.style.borderColor = selectedAccentColor;
+                        selectedFormat = this.dataset.format;
+                    });
+                });
+
+                // Confirm download
+                confirmDownload.addEventListener('click', downloadCard);
+            }
+
+            // Update preview card
+            function updatePreview() {
+                previewName.textContent = studentName.value || 'John Doe';
+                previewId.textContent = 'ID: ' + (studentId.value || 'ST20230001');
+                previewInstitution.textContent = institution.value || 'University of Technology';
+                previewDepartment.textContent = department.value || 'Computer Science';
+                previewYear.textContent = academicYear.value || '2023-2024';
+                previewCardTitle.textContent = cardTitle.value || 'Student ID Card';
+                previewBarcode.textContent = '*' + (studentId.value || 'ST20230001') + '*';
+            }
+
+            // Update text colors
+            function updateTextColors() {
+                const textElements = [
+                    previewName,
+                    previewId,
+                    previewInstitution,
+                    previewDepartment,
+                    previewYear,
+                    previewCardTitle,
+                    previewBarcode,
+                    previewSignature
+                ];
+                
+                textElements.forEach(element => {
+                    element.style.color = selectedTextColor;
+                });
+            }
+
+            // Update accent colors
+            function updateAccentColors() {
+                // Update border options selected state
+                document.querySelectorAll('.border-option').forEach(option => {
+                    if (option.classList.contains('selected') && option.dataset.border !== 'none') {
+                        option.style.borderColor = selectedAccentColor;
+                    }
+                });
+                
+                // Update style options selected state
+                document.querySelectorAll('.style-option').forEach(option => {
+                    if (option.classList.contains('selected')) {
+                        option.style.borderColor = selectedAccentColor;
+                    }
+                });
+                
+                // Update buttons
+                document.querySelectorAll('.btn-primary').forEach(btn => {
+                    btn.style.backgroundColor = selectedAccentColor;
+                });
+            }
+
+            // Reset form
+            function resetForm() {
+                // Reset photos
+                photoPreview.innerHTML = '<i class="fas fa-user" style="font-size: 50px; color: #999;"></i>';
+                logoPreview.innerHTML = '<i class="fas fa-university" style="font-size: 40px; color: #999;"></i>';
+                previewPhoto.src = '';
+                previewPhoto.style.display = 'none';
+                defaultPhotoIcon.style.display = 'flex';
+                previewLogo.src = '';
+                previewLogo.style.display = 'none';
+                defaultLogoIcon.style.display = 'block';
+                
+                // Reset form inputs
+                document.getElementById('studentName').value = '';
+                document.getElementById('studentId').value = '';
+                document.getElementById('institution').value = '';
+                document.getElementById('department').value = '';
+                document.getElementById('academicYear').value = '';
+                document.getElementById('cardTitle').value = '';
+                
+                // Reset style
+                document.querySelectorAll('.style-option').forEach((option, index) => {
+                    option.classList.remove('selected');
+                    if (index === 0) option.classList.add('selected');
+                });
+                
+                // Reset border
+                document.querySelectorAll('.border-option').forEach((option, index) => {
+                    option.classList.remove('selected');
+                    if (index === 0) option.classList.add('selected');
+                });
+                
+                // Reset advanced options
+                document.querySelectorAll('#textColorPicker .color-option').forEach((option, index) => {
+                    option.classList.remove('selected');
+                    if (index === 0) option.classList.add('selected');
+                });
+                
+                document.querySelectorAll('#accentColorPicker .color-option').forEach((option, index) => {
+                    option.classList.remove('selected');
+                    if (index === 0) option.classList.add('selected');
+                });
+                
+                document.getElementById('cardOpacity').value = 100;
+                document.getElementById('opacityValue').textContent = '100';
+                document.getElementById('showBarcode').checked = true;
+                document.getElementById('showSignature').checked = true;
+                document.getElementById('showLogo').checked = true;
+                
+                // Reset preview
+                cardPreview.className = 'card-preview style-1';
+                cardPreview.style.opacity = '1';
+                previewBarcode.style.display = 'block';
+                previewSignature.style.display = 'block';
+                previewLogo.style.display = 'none';
+                defaultLogoIcon.style.display = 'block';
+                selectedTextColor = '#333333';
+                selectedAccentColor = '#6e8efb';
+                
+                updatePreview();
+                updateTextColors();
+                updateAccentColors();
+            }
+
+            // Close download modal
+            function closeDownloadModal() {
+                downloadModal.style.display = 'none';
+            }
+
+            // Download card
+            function downloadCard() {
+                closeDownloadModal();
+                alert(`Downloading card as ${selectedFormat.toUpperCase()} file. In a real implementation, this would generate and download the file.`);
+                
+                // In a real implementation, you would use a library like html2canvas or dom-to-image
+                // to capture the card preview and generate the download file.
+                // Example (would need to include the library):
+                /*
+                domtoimage.toBlob(document.getElementById('cardPreview'))
+                    .then(function(blob) {
+                        window.saveAs(blob, `student-card.${selectedFormat}`);
+                    });
+                */
+            }
+
+            // Initialize the app
+            init();
+        });
+    </script>
+</body>
+</html>
